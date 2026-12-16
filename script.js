@@ -1,3 +1,4 @@
+const expression = document.getElementById("expression");
 const display = document.getElementById("display");
 
 let current = "0";
@@ -7,6 +8,12 @@ let overwrite = false;
 
 function updateDisplay() {
   display.textContent = current;
+
+  if (previous !== null && operator !== null) {
+    expression.textContent = `${previous} ${operator}`;
+  } else {
+    expression.textContent = "";
+  }
 }
 
 function inputDigit(digit) {
@@ -64,11 +71,17 @@ function calculateResult() {
     return;
   }
 
+  const firstNumber = previous;
+  const secondNumber = parseFloat(current);
+  const selectedOperator = operator;
   const result = calculate(
-    previous,
-    parseFloat(current),
-    operator
+    firstNumber,
+    secondNumber,
+    selectedOperator
   );
+
+  expression.textContent =
+    `${firstNumber} ${selectedOperator} ${secondNumber} =`;
 
   current = String(result);
   previous = null;
@@ -81,6 +94,7 @@ function clearCalculator() {
   previous = null;
   operator = null;
   overwrite = false;
+  expression.textContent = "";
 }
 
 document.querySelector(".keys").addEventListener("click", (event) => {
@@ -90,7 +104,11 @@ document.querySelector(".keys").addEventListener("click", (event) => {
     return;
   }
 
-  const { digit, action, operator: selectedOperator } = button.dataset;
+  const {
+    digit,
+    action,
+    operator: selectedOperator
+  } = button.dataset;
 
   if (digit !== undefined) {
     inputDigit(digit);

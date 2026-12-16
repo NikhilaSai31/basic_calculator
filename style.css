@@ -122,3 +122,12 @@ button:active {
     min-height: 58px;
   }
 }
+.expression {
+  min-height: 28px;
+  margin-bottom: 8px;
+  color: #cbd5e1;
+  font-size: 1rem;
+  text-align: right;
+  white-space: nowrap;
+  overflow-x: auto;
+}
