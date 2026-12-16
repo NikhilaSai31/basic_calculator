@@ -1,28 +1,86 @@
 const display = document.getElementById("display");
 
 let current = "0";
+let previous = null;
+let operator = null;
+let overwrite = false;
 
 function updateDisplay() {
   display.textContent = current;
 }
 
 function inputDigit(digit) {
-  if (current === "0") {
+  if (overwrite || current === "0") {
     current = digit;
+    overwrite = false;
   } else {
     current += digit;
   }
 }
 
 function inputDecimal() {
+  if (overwrite) {
+    current = "0.";
+    overwrite = false;
+    return;
+  }
+
   if (!current.includes(".")) {
     current += ".";
   }
 }
 
+function calculate(firstNumber, secondNumber, selectedOperator) {
+  if (selectedOperator === "+") {
+    return firstNumber + secondNumber;
+  }
+
+  if (selectedOperator === "-") {
+    return firstNumber - secondNumber;
+  }
+
+  return secondNumber;
+}
+
+function chooseOperator(selectedOperator) {
+  if (operator !== null && !overwrite) {
+    previous = calculate(
+      previous,
+      parseFloat(current),
+      operator
+    );
+
+    current = String(previous);
+  } else if (operator === null) {
+    previous = parseFloat(current);
+  }
+
+  operator = selectedOperator;
+  overwrite = true;
+}
+
+function calculateResult() {
+  if (operator === null) {
+    return;
+  }
+
+  const result = calculate(
+    previous,
+    parseFloat(current),
+    operator
+  );
+
+  current = String(result);
+  previous = null;
+  operator = null;
+  overwrite = true;
+}
+
 function clearCalculator() {
   current = "0";
-  updateDisplay();
+  previous = null;
+  operator = null;
+  overwrite = false;
 }
 
 document.querySelector(".keys").addEventListener("click", (event) => {
@@ -32,12 +90,16 @@ document.querySelector(".keys").addEventListener("click", (event) => {
     return;
   }
 
-  const { digit, action } = button.dataset;
+  const { digit, action, operator: selectedOperator } = button.dataset;
 
   if (digit !== undefined) {
     inputDigit(digit);
+  } else if (selectedOperator !== undefined) {
+    chooseOperator(selectedOperator);
   } else if (action === "decimal") {
     inputDecimal();
+  } else if (action === "equals") {
+    calculateResult();
   } else if (action === "clear") {
     clearCalculator();
   }
