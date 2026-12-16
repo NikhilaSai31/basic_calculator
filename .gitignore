@@ -1,0 +1,15 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+
+# Netlify local files
+.netlify/
+
+# VS Code settings
+.vscode/
