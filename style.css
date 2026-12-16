@@ -44,3 +44,41 @@ button {
 .wide {
   grid-column: span 2;
 }
+body {
+  background: #1e1e2e;
+}
+
+.calculator {
+  background: #2a2a3c;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.display {
+  background: #11111b;
+  color: #ffffff;
+}
+
+button {
+  background: #45475a;
+  color: #ffffff;
+}
+
+button:hover {
+  filter: brightness(1.15);
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+[data-operator] {
+  background: #f59e0b;
+}
+
+[data-action="equals"] {
+  background: #22c55e;
+}
+
+[data-action="clear"] {
+  background: #ef4444;
+}
