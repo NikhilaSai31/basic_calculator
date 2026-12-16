@@ -14,6 +14,17 @@ function inputDigit(digit) {
   }
 }
 
+function inputDecimal() {
+  if (!current.includes(".")) {
+    current += ".";
+  }
+}
+
+function clearCalculator() {
+  current = "0";
+  updateDisplay();
+}
+
 document.querySelector(".keys").addEventListener("click", (event) => {
   const button = event.target.closest("button");
 
@@ -21,10 +32,15 @@ document.querySelector(".keys").addEventListener("click", (event) => {
     return;
   }
 
-  const { digit } = button.dataset;
+  const { digit, action } = button.dataset;
 
   if (digit !== undefined) {
     inputDigit(digit);
-    updateDisplay();
+  } else if (action === "decimal") {
+    inputDecimal();
+  } else if (action === "clear") {
+    clearCalculator();
   }
+
+  updateDisplay();
 });
