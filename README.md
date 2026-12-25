@@ -1,9 +1,4 @@
-# Calculator
 
-A web calculator built to learn git and GitHub.
-
-## Tech
-- HTML, CSS, JavaScript
 # Basic Calculator
 
 A web calculator built with HTML, CSS, and JavaScript to learn Git, GitHub, branching, merging, and deployment.
@@ -11,6 +6,7 @@ A web calculator built with HTML, CSS, and JavaScript to learn Git, GitHub, bran
 ## Live Demo
 
 [Use the calculator](https://basiccalculator29.netlify.app/)
+
 
 ## Features
 
